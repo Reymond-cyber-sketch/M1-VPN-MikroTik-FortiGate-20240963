@@ -1,0 +1,6 @@
+auto eth0
+iface eth0 inet static
+    address 10.24.96.130
+    netmask 255.255.255.240
+    gateway 10.24.96.129
+    up echo nameserver 10.24.96.129 > /etc/resolv.conf

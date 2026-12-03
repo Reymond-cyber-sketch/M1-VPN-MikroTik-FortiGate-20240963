@@ -1,0 +1,5 @@
+sudo docker exec 'GNS3.USER-PC.0c301de9-a6fb-4905-ab86-9947ba778a42' traceroute -T -p 443 -n -N 1 -q 1 -w 2 -m 8 10.24.96.130
+traceroute to 10.24.96.130 (10.24.96.130), 8 hops max, 60 byte packets
+ 1  10.24.96.1  0.889 ms
+ 2  *
+ 3  10.24.96.130  4.517 ms

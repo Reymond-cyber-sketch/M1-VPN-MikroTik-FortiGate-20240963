@@ -1,0 +1,28 @@
+digraph M1 {
+  graph [rankdir=TB, bgcolor="white", pad="0.35", nodesep="0.45", ranksep="0.65", splines=polyline,
+    fontname="DejaVu Sans", fontsize=20, labelloc=t,
+    label="Laboratorio M1 · VPN sitio a sitio\nReymond Daniel Guerrero Cruz · 20240963\n20240963@itla.edu.do"];
+  node [shape=box, style="rounded,filled", fillcolor="#eef4fb", color="#365875", penwidth=1.5, fontname="DejaVu Sans", fontsize=11, margin="0.18,0.12"];
+  edge [fontname="DejaVu Sans", fontsize=9, color="#48627a", arrowsize=0.7, dir=none];
+  internet [shape=ellipse, fillcolor="#e7f6ed", label="Internet\nNAT1 de GNS3"];
+  isp [label="ISP-20240963 · MikroTik\n198.51.100.97/30 · 203.0.113.97/30\nether10: DHCP hacia NAT1"];
+  branch [label="R-SUC-20240963 · MikroTik\nWAN: 203.0.113.98/30\nVLAN 30: 10.24.96.1/25\nVLAN 40: 10.24.97.1/25"];
+  fgt [fillcolor="#fff0e6", color="#af5b22", label="FGT-20240963 · FortiGate\nport1: 198.51.100.98/30\nport3: 10.24.96.129/28\nGestión: 192.168.178.2/24"];
+  sw [label="SW-LAB · Switch GNS3\nVLAN 30 · VLAN 40 · VLAN 99\nTrunk al router: puerto 3"];
+  pc30 [fillcolor="#e7f6ed", label="USER-PC · VLAN 30\nDHCP: 10.24.96.0/25\nAcceso al servidor por IPsec"];
+  pc40 [fillcolor="#fff0f0", label="CLIENT-VLAN10 · VLAN 40\nDHCP: 10.24.97.0/25\nAcceso al servidor bloqueado"];
+  server [fillcolor="#e7f6ed", label="WEB-CAJA\n10.24.96.130/28\nHTTPS: 443 · SSH: 22\nGateway: 10.24.96.129"];
+  mgmt [shape=ellipse, fillcolor="#f1f1f1", label="MGMTCloud\n192.168.178.0/24"];
+  {rank=same; branch; fgt;}
+  internet -> isp [label="ether10 · 192.168.42.0/24"];
+  isp -> branch [label="ISP ether8 ↔ sucursal ether1\n203.0.113.96/30"];
+  isp -> fgt [label="ISP ether7 ↔ FortiGate port1\n198.51.100.96/30"];
+  branch -> fgt [style=dashed, color="#1d6ad5", fontcolor="#1d6ad5", penwidth=2,
+    constraint=false, label="IPsec / IKEv2\nSolo 10.24.96.0/25 ↔ 10.24.96.128/28"];
+  branch -> sw [label="ether2 ↔ puerto 3\n802.1Q: VLAN 30 y 40 · nativa 999"];
+  sw -> pc30 [label="Puerto 0 · VLAN 30"];
+  sw -> pc40 [label="Puerto 7 · VLAN 40"];
+  fgt -> server [label="port3 ↔ eth0\n10.24.96.128/28"];
+  mgmt -> sw [label="Puerto 1 · gestión VLAN 99", color="#858585", fontcolor="#606060"];
+  sw -> fgt [label="Puerto 2 ↔ port2\nGestión VLAN 99", constraint=false, color="#858585", fontcolor="#606060"];
+}

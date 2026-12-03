@@ -1,0 +1,26 @@
+Laboratorio M1: VPN sitio a sitio
+Reymond Daniel Guerrero Cruz
+Matrícula: 20240963
+Correo: 20240963@itla.edu.do
+
+Equipo: switch Ethernet integrado de GNS3
+Nombre del nodo: SW-LAB
+Fuente: tabla de configuración del switch compartida durante M1.
+
+Puerto | VLAN | Tipo   | Conexión
+0      | 30   | access | USER-PC eth0, cliente de VLAN 30
+1      | 99   | access | MGMTCloud eth0
+2      | 99   | access | FGT-20240963 Ethernet1, port2 de administración
+3      | 999  | dot1q  | R-SUC-20240963 Ethernet1, ether2 de RouterOS
+4      | 99   | access | Sin uso en M1
+5      | 20   | access | Sin uso en M1
+6      | 10   | access | Sin uso en M1
+7      | 40   | dot1q  | CLIENT-VLAN10 eth0, cliente de VLAN 40
+
+El enlace del puerto 3 transporta las VLAN 30 y 40 al router de sucursal.
+La tabla conserva los valores de la captura recibida, incluido dot1q/VLAN 40
+en el puerto 7. Las pruebas DHCP y de conectividad corresponden a los dos
+clientes conectados a esta topología.
+
+Este switch se configura desde la ventana Configure de GNS3; no dispone de
+running-config de Cisco ni de export de RouterOS.

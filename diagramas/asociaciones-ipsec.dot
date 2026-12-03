@@ -1,0 +1,19 @@
+digraph SA {
+  graph [bgcolor="white", pad="0.3", fontname="DejaVu Sans", labelloc=t, fontsize=19,
+    label="Verificación de asociaciones IPsec\nReymond Daniel Guerrero Cruz · 20240963"];
+  node [shape=plain, fontname="DejaVu Sans", fontsize=11];
+  results [label=<
+    <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="11" COLOR="#bfd0df">
+      <TR><TD COLSPAN="3" BGCOLOR="#e8f1fc"><B>Transcripción de resultados de consola de M1</B></TD></TR>
+      <TR><TD><B>Equipo</B></TD><TD><B>Indicador</B></TD><TD><B>Resultado observado</B></TD></TR>
+      <TR><TD>MikroTik</TD><TD>Peer 198.51.100.98</TD><TD BGCOLOR="#e7f6ed">established · ph2-total=1</TD></TR>
+      <TR><TD>MikroTik</TD><TD>SA 198.51.100.98 → 203.0.113.98</TD><TD BGCOLOR="#e7f6ed">mature · SE</TD></TR>
+      <TR><TD>MikroTik</TD><TD>SA 203.0.113.98 → 198.51.100.98</TD><TD BGCOLOR="#e7f6ed">mature · SE</TD></TR>
+      <TR><TD>FortiGate</TD><TD>VPN-TO-WEB · selectores total/activos</TD><TD BGCOLOR="#e7f6ed">1 / 1</TD></TR>
+      <TR><TD>FortiGate</TD><TD>Paquetes recibidos / errores</TD><TD>5 / 0</TD></TR>
+      <TR><TD>FortiGate</TD><TD>Paquetes enviados / errores</TD><TD>5 / 2</TD></TR>
+      <TR><TD COLSPAN="3">S: tráfico observado · E: ESP · Cifrado observado: DES/SHA-256</TD></TR>
+      <TR><TD COLSPAN="3" BGCOLOR="#f5f7fa">Fuente: evidencias/asociaciones-ipsec.txt</TD></TR>
+    </TABLE>
+  >];
+}

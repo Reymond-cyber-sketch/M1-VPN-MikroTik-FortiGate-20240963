@@ -1,0 +1,18 @@
+Extracto de las salidas de consola compartidas durante las pruebas de M1.
+Reymond Daniel Guerrero Cruz — 20240963
+
+MikroTik R-SUC-20240963
+/ip ipsec active-peers print detail
+id="198.51.100.98" local-address=203.0.113.98 port=4500 remote-address=198.51.100.98 port=4500 state=established
+side=initiator uptime=30s last-seen=0s ph2-total=1
+
+/ip ipsec installed-sa print
+Flags: S - SEEN-TRAFFIC; E - ESP
+SPI         STATE   SRC-ADDRESS    DST-ADDRESS    AUTH-ALGORITHM  ENC-ALGORITHM  ENC-KEY-SIZE
+0x11C0E8C7  mature  198.51.100.98  203.0.113.98   sha256          des            64
+0x34D06BC9  mature  203.0.113.98   198.51.100.98  sha256          des            64
+Ambas asociaciones mostraron las banderas SE.
+
+FortiGate FGT-20240963
+get vpn ipsec tunnel summary
+'VPN-TO-WEB' 203.0.113.98:0  selectors(total,up): 1/1  rx(pkt,err): 5/0  tx(pkt,err): 5/2
